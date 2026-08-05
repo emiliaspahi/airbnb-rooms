@@ -1,0 +1,49 @@
+[
+  {
+    "title": "Sea View Room",
+    "slug": "sea-view-room",
+    "description": "Cozy room with a private balcony overlooking the sea.",
+    "images": ["https://res.cloudinary.com/df9vuhk7p/image/upload/v1785149294/images_1_i6kflk.jpg",
+  "https://res.cloudinary.com/df9vuhk7p/image/upload/v1785149287/images_2_h9frsh.jpg","https://res.cloudinary.com/df9vuhk7p/image/upload/v1785149278/deluxe-room-sea-view_2009_weaxs5.jpg"],
+    "pricePerNight": 45,
+    "maxGuests": 2,
+    "amenities": ["WiFi", "Air Conditioning", "Balcony"],
+    "available": true
+  },
+  {
+    "title": "Garden Room",
+    "slug": "garden-room",
+    "description": "Ground floor room with private garden access.",
+    "images": ["https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508794/Premium_Deluxe_Room_Sea_View-1920x1280_votksh.jpg",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508793/399403018_siby6e.jpg",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508794/hurghada-sunny-beach-edited-6-scaled_mqygcd.jpg"],
+    "pricePerNight": 38,
+    "maxGuests": 3,
+    "amenities": ["WiFi", "Air Conditioning", "Garden Access"],
+    "available": true
+  },
+  {
+    "title": "Studio",
+    "slug": "studio",
+    "description": "Independent studio with kitchenette.",
+    "images": ["https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508793/MarBella_Double-Room-SV-1-scaled_uoo035.jpg",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508792/standard-sea-view-4_trfszf.jpg",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508791/tivoli_marina_vilamoura_algarve_resort_guest_room_deluxe_room_sea_view_v555un.avif"],
+    "pricePerNight": 50,
+    "maxGuests": 2,
+    "amenities": ["WiFi", "Air Conditioning", "Kitchenette"],
+    "available": true
+  },
+  {
+  "title": "Attic Room",
+  "slug": "attic-room",
+  "description": "Ground floor room with private garden access.",
+  "images": ["https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508790/deluxe_stunning_sea_view_plunge_pool_slide_01_k0r22b.jpg",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508789/so_ras-al-khaimah_rooms_collection-sea-view-twin_1200x1400_1_noe8fy.webp",
+    "https://res.cloudinary.com/df9vuhk7p/image/upload/v1783508788/images_oxmgpi.jpg"],
+  "pricePerNight": 38,
+  "maxGuests": 3,
+  "amenities": ["WiFi", "Air Conditioning", "Garden Access"],
+  "available": true
+}
+]
