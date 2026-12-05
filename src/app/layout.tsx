@@ -3,6 +3,7 @@ import { Alegreya, Inter } from "next/font/google";
 import "./assets/styles/globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import "photoswipe/dist/photoswipe.css";
 
 const serif = Alegreya({
   variable: "--font-serif",
@@ -15,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Vaggos Rooms",
+  title: "Villa B&B",
   keywords: "airbnb, rooms, saronida, view",
   description: "Stays in Saronida, Greece",
 };

@@ -33,7 +33,7 @@ export default function Navbar() {
             Σαρωνίδα
           </span>
           <span className="font-serif text-xl text-petrol tracking-wide">
-            Vaggos Rooms
+            Viva B&B
           </span>
         </Link>
         <div className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] text-petrol/70">

@@ -1,7 +1,11 @@
 import connectDB from "@/lib/db";
 import Room from "@/models/Room";
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import RoomHeaderImage from "@/components/RoomHeaderImage";
+import Link from "next/link";
+import { FaArrowLeft } from "react-icons/fa";
+import RoomDetails from "@/components/RoomDetails";
+import RoomImages from "@/components/RoomImages";
 
 async function getRoom(slug: string) {
   await connectDB();
@@ -21,75 +25,28 @@ export default async function RoomPage({
     notFound();
   }
 
-  const otherImages = room.images.slice(1);
-
   return (
-    <main className="flex-1 bg-cream mx-auto px-6 py-14">
-      <div className="relative h-[60vh] bg-sand rounded-xl overflow-hidden mb-4">
-        {room.images.length > 0 ? (
-          <Image
-            src={room.images[0]}
-            alt={room.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-            priority
-          />
-        ) : (
-          <div className="h-full flex items-center justify-center text-petrol/40">
-            No photo yet
-          </div>
-        )}
-      </div>
-
-      {otherImages.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
-          {otherImages.map((src: string, index: number) => (
-            <div
-              key={index}
-              className="relative h-40 rounded-lg overflow-hidden"
-            >
-              <Image
-                src={src}
-                alt={room.title}
-                fill
-                sizes="(max-width: 768px) 50vw, 33vw"
-                className="object-cover"
-              />
-            </div>
-          ))}
+    <>
+      <RoomHeaderImage image={room.images[0]} />
+      <section>
+        <div className="container m-auto py-6 px-6">
+          <Link
+            href="/"
+            className="flex w-fit items-center gap-2 relative py-1 hover:text-aegean transition-colors after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-aegean after:transition-all after:duration-300 hover:after:w-full"
+          >
+            <FaArrowLeft />
+            Back to Home
+          </Link>
         </div>
-      )}
-
-      <div className="max-w-3xl mx-auto">
-        <h1 className="font-serif text-3xl text-petrol mb-2">{room.title}</h1>
-        <p className="text-petrol/70 mb-6">{room.maxGuests} guests</p>
-
-        <p className="text-petrol/80 leading-relaxed mb-6">
-          {room.description}
-        </p>
-
-        {room.amenities?.length > 0 && (
-          <div className="mb-6">
-            <h2 className="font-serif text-lg text-petrol mb-2">Amenities</h2>
-            <ul className="flex flex-wrap gap-2">
-              {room.amenities.map((item: string) => (
-                <li
-                  key={item}
-                  className="text-sm bg-sand text-petrol px-3 py-1 rounded-full"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+      </section>
+      <section className="bg-blue-50">
+        <div className="container m-auto py-10 px-6">
+          <div className="grid grid-cols-1 md:grid-cols-70/30 w-full gap-6">
+            <RoomDetails room={room} />
           </div>
-        )}
-
-        <p className="text-xl font-medium text-petrol">
-          €{room.pricePerNight}{" "}
-          <span className="text-sm font-normal text-petrol/70">/ night</span>
-        </p>
-      </div>
-    </main>
+        </div>
+      </section>
+      <RoomImages images={room.images} />
+    </>
   );
 }

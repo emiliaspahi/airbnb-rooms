@@ -1,12 +1,22 @@
 import connectDB from "@/lib/db";
 import Room from "@/models/Room";
-import Image from "next/image";
+import GalleryImage from "@/models/GalleryImage";
+import GalleryGrid from "@/components/GalleryGrid";
 
 async function getImages() {
   await connectDB();
   const rooms = await Room.find({}).lean();
-  const images = rooms.flatMap((room) => room.images);
-  return images;
+  const roomImages = rooms.flatMap((room) => room.images ?? []);
+
+  const extraImages = await GalleryImage.find({})
+    .sort({ order: 1, createdAt: -1 })
+    .select("imageUrl -_id")
+    .lean();
+
+  const independentImages = extraImages.map((image) => image.imageUrl);
+
+  // Συνδυάζουμε τις δύο πηγές
+  return [...roomImages, ...independentImages];
 }
 
 export default async function GalleryPage() {
@@ -17,18 +27,7 @@ export default async function GalleryPage() {
       <h1 className="font-serif text-3xl text-petrol text-center mb-10">
         Gallery
       </h1>
-      <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mx-auto">
-        {images.map((src: string, index: number) => (
-          <div key={index} className="relative aspect-square">
-            <Image
-              src={src}
-              alt="Vaggos Rooms"
-              fill
-              className="object-cover rounded-lg"
-            />
-          </div>
-        ))}
-      </div>
+      <GalleryGrid images={images} />
     </main>
   );
 }

@@ -32,7 +32,7 @@ export default function HeroSlider({ images }: { images: string[] }) {
         >
           <Image
             src={src}
-            alt="Vaggos Rooms"
+            alt="Viva B&B"
             fill
             sizes="100vw"
             className="object-cover"
@@ -48,7 +48,7 @@ export default function HeroSlider({ images }: { images: string[] }) {
           Saronida, Greece
         </p>
         <h1 className="font-serif text-4xl md:text-5xl text-cream">
-          Welcome to <em>Vaggos Rooms</em>
+          Welcome to <em>Viva B&B</em>
         </h1>
       </div>
 
